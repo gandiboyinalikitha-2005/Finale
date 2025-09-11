@@ -1,162 +1,282 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <meta name="description" content="Sri Event provides professional event management services including designs, catering, decoration, and booking options.">
-    <link rel="icon" href="favicon.ico" type="image/x-icon" />
-    <title>Sri Event Management Dashboard</title>
-    <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Furniture Capital Dashboard</title>
+  <style>
+    /* Reset and base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #F5F5F5;
+      color: #333;
+      line-height: 1.4;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 30px;
+      background: linear-gradient(90deg, #FF6F61, #FF9A8B);
+      color: white;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav ul li a {
+      color: white;
+      font-size: 1rem;
+      padding: 5px 10px;
+      transition: background-color 0.3s, border-radius 0.3s;
+    }
+    nav ul li a:hover {
+      background-color: rgba(255,255,255,0.3);
+      border-radius: 5px;
+    }
+    .account-links {
+      font-size: 0.9rem;
+    }
+    .account-links a {
+      color: white;
+      margin-left: 15px;
+      padding: 5px 10px;
+      transition: background-color 0.3s, border-radius 0.3s;
+    }
+    .account-links a:hover {
+      background-color: rgba(255,255,255,0.3);
+      border-radius: 5px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: url('https://via.placeholder.com/1200x500?text=Furniture+Showcase') center/cover no-repeat;
+      position: relative;
+      color: white;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top:0; left:0;
+      width:100%; height:100%;
+      background-color: rgba(0,0,0,0.4);
+      z-index: 1;
+    }
+    .hero .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+    .hero .cta-button {
+      background-color: #FF9A8B;
+      color: #333;
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .hero .cta-button:hover {
+      background-color: #FF6F61;
+      color: white;
+    }
+
+    /* Products Section */
+    .products {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .products h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 40px;
+      color: #FF6F61;
+    }
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+    .product-card {
+      background-color: #FFF3E0;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 300px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+    .product-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .product-info {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .product-info .title {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    .product-info .price {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      color: #777;
+    }
+    .product-info .shop-btn {
+      align-self: flex-start;
+      background-color: #FF6F61;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .product-info .shop-btn:hover {
+      background-color: #FF9A8B;
+      color: #333;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      background-color: #FF6F61;
+      color: white;
+      margin-top: 60px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+      }
+      header {
+        flex-wrap: wrap;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .product-card {
+        width: 90%;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Header -->
-    <header>
-        <div class="logo">
-            <img src="logo.png" alt="Sri Event Logo" />
-            <h1>Sri Event</h1>
-        </div>
-        <nav>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#setting">Setting</a></li>
-                <li><a href="#design">Design</a></li>
-                <li><a href="#catering">Catering</a></li>
-                <li><a href="#decoration">Decoration</a></li>
-                <li><a href="#days">Days</a></li>
-                <li><a href="#booking">Booking</a></li>
-            </ul>
-        </nav>
-        <div class="auth-buttons">
-            <button aria-label="Login" onclick="alert('Login functionality here')">Login</button>
-            <button aria-label="Sign Out" onclick="alert('Sign Out functionality here')">Sign Out</button>
-        </div>
-    </header>
-
-    <!-- Main Content -->
-    <main>
-
-        <!-- Home Section -->
-        <section id="home">
-            <h2>Welcome to Sri Event</h2>
-            <p>Your one-stop solution for event management and planning.</p>
-        </section>
-
-        <!-- Setting Section -->
-        <section id="setting">
-            <h2>Settings</h2>
-            <p>Configure your preferences and account details here.</p>
-        </section>
-
-        <!-- Design Section -->
-        <section id="design">
-            <h2>Event Designs</h2>
-            <div class="items-container">
-                <div class="item">
-                    <img src="design1.jpg" alt="Elegant Setup Design">
-                    <h3>Elegant Setup</h3>
-                    <p>Cost: ₹50,000</p>
-                </div>
-                <div class="item">
-                    <img src="design2.jpg" alt="Royal Theme Design">
-                    <h3>Royal Theme</h3>
-                    <p>Cost: ₹75,000</p>
-                </div>
-                <div class="item">
-                    <img src="design3.jpg" alt="Minimalistic Style Design">
-                    <h3>Minimalistic Style</h3>
-                    <p>Cost: ₹30,000</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Catering Section -->
-        <section id="catering">
-            <h2>Catering Services</h2>
-            <div class="items-container">
-                <div class="item">
-                    <img src="catering1.jpg" alt="South Indian Cuisine">
-                    <h3>South Indian Cuisine</h3>
-                    <p>Cost: ₹25,000</p>
-                </div>
-                <div class="item">
-                    <img src="catering2.jpg" alt="North Indian Cuisine">
-                    <h3>North Indian Cuisine</h3>
-                    <p>Cost: ₹30,000</p>
-                </div>
-                <div class="item">
-                    <img src="catering3.jpg" alt="Continental Buffet">
-                    <h3>Continental Buffet</h3>
-                    <p>Cost: ₹40,000</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Decoration Section -->
-        <section id="decoration">
-            <h2>Decoration Items</h2>
-            <div class="items-container">
-                <div class="item">
-                    <img src="decoration1.jpg" alt="Floral Decor">
-                    <h3>Floral Decor</h3>
-                    <p>Cost: ₹10,000</p>
-                </div>
-                <div class="item">
-                    <img src="decoration2.jpg" alt="Lighting Setup">
-                    <h3>Lighting Setup</h3>
-                    <p>Cost: ₹15,000</p>
-                </div>
-                <div class="item">
-                    <img src="decoration3.jpg" alt="Stage Setup">
-                    <h3>Stage Setup</h3>
-                    <p>Cost: ₹20,000</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Days Section -->
-        <section id="days">
-            <h2>Select Booking Days</h2>
-            <input type="date" id="start-date" name="start-date" />
-            <input type="date" id="end-date" name="end-date" />
-        </section>
-
-        <!-- Booking Section -->
-        <section id="booking">
-            <h2>Book Your Event</h2>
-            <form id="booking-form">
-                <input type="text" name="name" placeholder="Your Name" required />
-                <input type="email" name="email" placeholder="Email Address" required />
-                <textarea name="details" placeholder="Event Details" required></textarea>
-                <button type="submit">Book Now</button>
-            </form>
-        </section>
-
-    </main>
-
-    <!-- Bottom Banner -->
-    <div class="banner">
-        <h3>Make Your Event Unforgettable!</h3>
+  <header>
+    <div class="logo">Furniture Capital</div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Sofas</a></li>
+        <li><a href="#">Beds</a></li>
+        <li><a href="#">Wooden Items</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="account-links">
+      <a href="#">Login</a> | <a href="#">Register</a>
     </div>
+  </header>
 
-    <!-- Footer with Partner Logos -->
-    <footer>
-        <h4>Our Partners</h4>
-        <div class="partners">
-            <img src="partner1.png" alt="Partner 1 Logo" />
-            <img src="partner2.png" alt="Partner 2 Logo" />
-            <img src="partner3.png" alt="Partner 3 Logo" />
-            <img src="partner4.png" alt="Partner 4 Logo" />
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Welcome to Furniture Capital</h1>
+      <p>Your one-stop destination for premium furniture</p>
+      <button class="cta-button">Explore Our Collection</button>
+    </div>
+  </section>
+
+  <section class="products">
+    <h2>Our Featured Products</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="https://via.placeholder.com/300x200?text=Sofa+Set" alt="Sofa Set">
+        <div class="product-info">
+          <div>
+            <div class="title">Luxury Sofa Set</div>
+            <div class="price">₹45,000</div>
+          </div>
+          <button class="shop-btn" onclick="shopProduct('Luxury Sofa Set', 45000)">Shop Now</button>
         </div>
-    </footer>
+      </div>
+      <div class="product-card">
+        <img src="https://via.placeholder.com/300x200?text=Wooden+Bed" alt="Wooden Bed">
+        <div class="product-info">
+          <div>
+            <div class="title">Classic Wooden Bed</div>
+            <div class="price">₹35,000</div>
+          </div>
+          <button class="shop-btn" onclick="shopProduct('Classic Wooden Bed', 35000)">Shop Now</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://via.placeholder.com/300x200?text=Wooden+Cabinet" alt="Wooden Cabinet">
+        <div class="product-info">
+          <div>
+            <div class="title">Elegant Wooden Cabinet</div>
+            <div class="price">₹25,000</div>
+          </div>
+          <button class="shop-btn" onclick="shopProduct('Elegant Wooden Cabinet', 25000)">Shop Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- JavaScript -->
-    <script>
-        document.getElementById('booking-form').addEventListener('submit', function(event) {
-            event.preventDefault();
-            alert('Booking confirmed!');
-        });
-    </script>
+  <footer>
+    &copy; 2025 Furniture Capital. All Rights Reserved.
+  </footer>
+
+  <script>
+    function shopProduct(productName, price) {
+      alert('You selected: ' + productName + ' — Price: ₹' + price);
+    }
+  </script>
 
 </body>
 </html>
